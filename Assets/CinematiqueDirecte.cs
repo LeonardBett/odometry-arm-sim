@@ -8,31 +8,24 @@ public class CinematiqueDirecte : MonoBehaviour
     public ArticulationBody epaule;
     public ArticulationBody coude;
     public ArticulationBody poignet;
-    
+
     [Header("Effecteur")]
     public Transform effecteur;
 
     // Vecteur de la forme xVersY,la position de Y dans le repere de x
-    private Vector3 baseVersEpaule;
-    private Vector3 epauleVersCoude;
-    private Vector3 coudeVersPoignet;
-    private Vector3 poignetVersEffecteur;
+    // (internal : accessibles depuis CinematiqueInverse, sans apparaitre dans l'inspecteur)
+    internal Vector3 baseVersEpaule;
+    internal Vector3 epauleVersCoude;
+    internal Vector3 coudeVersPoignet;
+    internal Vector3 poignetVersEffecteur;
 
-    // Angle actuel de chaque articulation par rapport à sa position à 0
-    // 0 est defini par rapport au parent (donc independant de l'orientation du robot), en radians
-    private float angleBase;
-    private float angleEpaule;
-    private float angleCoude;
-    private float anglePoignet;
-
-
-    private Vector3 racineVersBase; // vu que la base tourne aussi, la racine c'est le bateau
+    internal Vector3 racineVersBase; // vu que la base tourne aussi, la racine c'est le bateau
 
     // Rotation de depart de chaque articulation, on la stocke directement sous forme de matrice pour l'utiliser dans le produit de matrice
-    private Matrix4x4 rotationInitBase;
-    private Matrix4x4 rotationInitEpaule;
-    private Matrix4x4 rotationInitCoude;
-    private Matrix4x4 rotationInitPoignet;
+    internal Matrix4x4 rotationInitBase;
+    internal Matrix4x4 rotationInitEpaule;
+    internal Matrix4x4 rotationInitCoude;
+    internal Matrix4x4 rotationInitPoignet;
 
 
     // On recupere qu'une seule fois le vecteur contenant la position de Y dans le repere de x,
@@ -80,19 +73,19 @@ public class CinematiqueDirecte : MonoBehaviour
 
     // Matrice de rotation autour de l'axe X en radians
     // On part de l'identité et on ne modifie que les cases qui changent
-    private static Matrix4x4 RotationX(float X)
+    internal static Matrix4x4 RotationX(float X)
     {
         Matrix4x4 nouvelleMatrice = Matrix4x4.identity;
-        nouvelleMatrice[1,1] = Mathf.Cos(X);
-        nouvelleMatrice[1,2] = -Mathf.Sin(X);
-        nouvelleMatrice[2,1] = Mathf.Sin(X);
-        nouvelleMatrice[2,2] = Mathf.Cos(X);
+        nouvelleMatrice[1, 1] = Mathf.Cos(X);
+        nouvelleMatrice[1, 2] = -Mathf.Sin(X);
+        nouvelleMatrice[2, 1] = Mathf.Sin(X);
+        nouvelleMatrice[2, 2] = Mathf.Cos(X);
         return nouvelleMatrice;
     }
 
     // Matrice de rotation autour de l'axe Y en radians
     // On part de l'identité et on ne modifie que les cases qui changent
-    private static Matrix4x4 RotationY(float Y)
+    internal static Matrix4x4 RotationY(float Y)
     {
         Matrix4x4 nouvelleMatrice = Matrix4x4.identity;
         nouvelleMatrice[0, 0] = Mathf.Cos(Y);
@@ -102,20 +95,21 @@ public class CinematiqueDirecte : MonoBehaviour
         return nouvelleMatrice;
     }
 
+    // Version "normale" : on recupere l'angle actuel de chaque articulation par rapport à sa position à 0 (donnée en radian)
     private Vector3 Directe()
     {
-        // On recupere l'angle actuel de chaque articulation par rapport à sa position à 0 (donnée en radian)
-        angleBase = baseRobot.jointPosition[0];
-        angleEpaule = epaule.jointPosition[0];
-        angleCoude = coude.jointPosition[0];
-        anglePoignet = poignet.jointPosition[0];
+        return Directe(baseRobot.jointPosition[0], epaule.jointPosition[0], coude.jointPosition[0], poignet.jointPosition[0]);
+    }
 
+    // Version avec les angles (en radians) donnés en parametre, sert a verifier une solution de la cinematique inverse
+    internal Vector3 Directe(float angleBase, float angleEpaule, float angleCoude, float anglePoignet)
+    {
         // On crée les matrices locales pour chaque articulation (Translation * Rotation * Rotation initiale)
         // Avec la translation, on place l'articulation dans le repere de son parent, puis la rotation l'oriente
         Matrix4x4 tBase = Matrix4x4.Translate(racineVersBase) * RotationY(angleBase) * rotationInitBase;
-        Matrix4x4 tEpaule = Matrix4x4.Translate(baseVersEpaule) * RotationX(angleEpaule)* rotationInitEpaule;
-        Matrix4x4 tCoude = Matrix4x4.Translate(epauleVersCoude) * RotationX(angleCoude)* rotationInitCoude;
-        Matrix4x4 tPoignet = Matrix4x4.Translate(coudeVersPoignet) * RotationX(anglePoignet)* rotationInitPoignet;
+        Matrix4x4 tEpaule = Matrix4x4.Translate(baseVersEpaule) * RotationX(angleEpaule) * rotationInitEpaule;
+        Matrix4x4 tCoude = Matrix4x4.Translate(epauleVersCoude) * RotationX(angleCoude) * rotationInitCoude;
+        Matrix4x4 tPoignet = Matrix4x4.Translate(coudeVersPoignet) * RotationX(anglePoignet) * rotationInitPoignet;
 
         // L'effecteur ne tourne pas par rapport au poignet, donc il n'y a pas de rotation a faire
         Matrix4x4 tEffecteur = Matrix4x4.Translate(poignetVersEffecteur);

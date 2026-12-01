@@ -13,7 +13,7 @@ public class Grappin : MonoBehaviour
     {
         if (objetActuel == null)
         {
-            Collider[] objets = Physics.OverlapSphere(transform.position, 3f, layerObjets);
+            Collider[] objets = Physics.OverlapSphere(transform.position, 2f, layerObjets);
 
             foreach (Collider col in objets)
             {

@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 705507994}
-  m_IndirectSpecularColor: {r: 0.44657898, g: 0.4964133, b: 0.5748178, a: 1}
+  m_IndirectSpecularColor: {r: 0.44657874, g: 0.49641275, b: 0.5748171, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -264,6 +264,7 @@ GameObject:
   - component: {fileID: 408299795}
   - component: {fileID: 408299796}
   - component: {fileID: 408299797}
+  - component: {fileID: 408299798}
   m_Layer: 0
   m_Name: Base
   m_TagString: Untagged
@@ -477,6 +478,27 @@ MonoBehaviour:
   coude: {fileID: 2070800223}
   poignet: {fileID: 833472876}
   effecteur: {fileID: 1476455912}
+--- !u!114 &408299798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 408299789}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e5be5e149d319214687996310bbf6ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  baseRobot: {fileID: 408299791}
+  epaule: {fileID: 2123850679}
+  coude: {fileID: 2070800223}
+  poignet: {fileID: 833472876}
+  cible: {fileID: 1477273020}
+  decalageHauteur: 1
+  brasVersArriere: 0
+  inclinaisonOutil: 180
+  vitesse: 45
 --- !u!1 &532936795
 GameObject:
   m_ObjectHideFlags: 0
@@ -1261,15 +1283,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1604981034209185665, guid: 4aa01f1d5c72d4e47a8c44e612a6b6fc, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -50.55
+      value: -54.4
       objectReference: {fileID: 0}
     - target: {fileID: 1604981034209185665, guid: 4aa01f1d5c72d4e47a8c44e612a6b6fc, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 15.04
+      value: 1.7
       objectReference: {fileID: 0}
     - target: {fileID: 1604981034209185665, guid: 4aa01f1d5c72d4e47a8c44e612a6b6fc, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -22.71
+      value: -12.8
       objectReference: {fileID: 0}
     - target: {fileID: 1604981034209185665, guid: 4aa01f1d5c72d4e47a8c44e612a6b6fc, type: 3}
       propertyPath: m_LocalRotation.w
@@ -1468,6 +1490,11 @@ CapsuleCollider:
   m_Height: 1.2454852
   m_Direction: 2
   m_Center: {x: 0, y: 0.2, z: 0}
+--- !u!4 &1477273020 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1604981034209185665, guid: 4aa01f1d5c72d4e47a8c44e612a6b6fc, type: 3}
+  m_PrefabInstance: {fileID: 1362607609}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1664012169
 GameObject:
   m_ObjectHideFlags: 0
